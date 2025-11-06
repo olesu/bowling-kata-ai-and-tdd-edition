@@ -10,9 +10,9 @@ from bowling_game import BowlingGame
 # [X] One spare - knock down all pins in 2 rolls of a frame
 # [X] One strike - knock down all pins in first roll of a frame
 # [X] Perfect game - all strikes (score = 300)
-# [ ] 10th frame special cases:
-#     [ ] Spare in 10th frame gets bonus roll
-#     [ ] Strike in 10th frame gets 2 bonus rolls
+# [X] 10th frame special cases:
+#     [X] Spare in 10th frame gets bonus roll
+#     [X] Strike in 10th frame gets 2 bonus rolls
 # 
 # Remember: Red -> Green -> Refactor
 # Write the simplest test first, make it pass, then refactor if needed
@@ -81,3 +81,11 @@ def test_spare_in_tenth_frame(player):
     player.roll_one(5)
 
     assert player.score() == 15
+
+def test_strike_in_tenth_frame(player):
+    player.roll_many(18, 0)
+    player.roll_strike()
+    player.roll_one(3)
+    player.roll_one(6)
+
+    assert player.score() == 19
