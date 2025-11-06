@@ -69,3 +69,8 @@ def test_one_strike(player):
     player.roll_many(16, 0)
 
     assert player.score() == 24
+
+def test_perfect_game(player):
+    player.roll_many(12, 10)
+
+    assert player.score() == 300
