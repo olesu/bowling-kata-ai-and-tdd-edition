@@ -1,3 +1,5 @@
+from bowling_game import BowlingGame
+
 # TDD Todo List for Bowling Game
 # 
 # Test cases to implement (in order of complexity):
@@ -15,3 +17,7 @@
 # Write the simplest test first, make it pass, then refactor if needed
 #
 # Note: Multiple spares/strikes are covered by single cases + perfect game
+
+def test_gutter_game():
+    game = BowlingGame()
+    
