@@ -7,8 +7,8 @@ from bowling_game import BowlingGame
 # 
 # [X] Gutter game - all rolls miss (score = 0)
 # [X] All ones - hit 1 pin each roll (score = 20)
-# [ ] One spare - knock down all pins in 2 rolls of a frame
-# [ ] One strike - knock down all pins in first roll of a frame
+# [X] One spare - knock down all pins in 2 rolls of a frame
+# [X] One strike - knock down all pins in first roll of a frame
 # [ ] Perfect game - all strikes (score = 300)
 # [ ] 10th frame special cases:
 #     [ ] Spare in 10th frame gets bonus roll
@@ -32,6 +32,9 @@ def player():
         def roll_spare(self):
             self.game.roll(5)
             self.game.roll(5)
+
+        def roll_strike(self):
+            self.game.roll(10)
 
         def roll_one(self, pins):
             self.game.roll(pins)
@@ -58,3 +61,11 @@ def test_one_spare(player):
     player.roll_many(17, 0)
 
     assert player.score() == 16
+
+def test_one_strike(player):
+    player.roll_strike()
+    player.roll_one(3)
+    player.roll_one(4)
+    player.roll_many(16, 0)
+
+    assert player.score() == 24
