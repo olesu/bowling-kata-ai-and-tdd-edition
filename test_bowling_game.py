@@ -22,4 +22,6 @@ def test_gutter_game():
     game = BowlingGame()
     for _ in range(20):
         game.roll(0)
+
+    assert game.score() == 0
     
