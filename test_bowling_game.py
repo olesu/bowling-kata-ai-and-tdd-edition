@@ -6,7 +6,7 @@ from bowling_game import BowlingGame
 # Test cases to implement (in order of complexity):
 # 
 # [X] Gutter game - all rolls miss (score = 0)
-# [ ] All ones - hit 1 pin each roll (score = 20)
+# [X] All ones - hit 1 pin each roll (score = 20)
 # [ ] One spare - knock down all pins in 2 rolls of a frame
 # [ ] One strike - knock down all pins in first roll of a frame
 # [ ] Perfect game - all strikes (score = 300)
@@ -29,6 +29,13 @@ def player():
             for _ in range(rolls):
                 self.game.roll(pins)
 
+        def roll_spare(self):
+            self.game.roll(5)
+            self.game.roll(5)
+
+        def roll_one(self, pins):
+            self.game.roll(pins)
+
         def score(self):
             return self.game.score()
 
@@ -44,3 +51,10 @@ def test_all_ones(player):
     player.roll_many(20, 1)
 
     assert player.score() == 20
+
+def test_one_spare(player):
+    player.roll_spare()
+    player.roll_one(3)
+    player.roll_many(17, 0)
+
+    assert player.score() == 16
