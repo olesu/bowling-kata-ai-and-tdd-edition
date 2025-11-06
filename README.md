@@ -1,4 +1,4 @@
-# Bowling Kata
+# Bowling Kata, AI-Assisted TDD Edition
 
 ## Introduction
 
@@ -51,6 +51,51 @@ Start simple and build complexity:
 3. One spare
 4. One strike
 5. Perfect game (all strikes)
+
+## Pair Programming with AI
+
+This project demonstrates an effective TDD workflow where a **human writes tests** and an **AI writes production code**. This role separation creates a powerful learning experience:
+
+### The Workflow
+
+1. **Human**: Write a failing test for the next small behavior
+2. **Human**: Run `pytest -v` and share the output with AI
+3. **AI**: Implement minimal code to make the test pass
+4. **AI**: Run `pytest -v` to confirm all tests are green
+5. **Either**: Refactor if needed (while keeping tests green)
+6. **Either**: Commit with descriptive message
+7. **Repeat**: Move to next behavior
+
+### Example from Our Git History
+
+```
+First green test: BowlingGame class can be instantiated
+Add roll method to BowlingGame class
+Add score method - gutter game test passes
+Implement simple scoring - all ones test passes
+Add spare scoring with extracted helper methods
+Add strike scoring with bonus calculation
+Add perfect game test - all strikes score 300
+Add test for spare in 10th frame with bonus roll
+Add test for strike in 10th frame with 2 bonus rolls
+```
+
+### Why This Works
+
+- **Human controls the design** through test requirements
+- **AI provides immediate implementation** without overthinking
+- **Tests document progress** - each commit represents working code
+- **Forces discipline** - no code without a failing test first
+- **Natural refactoring moments** emerge when patterns become clear
+- **Learn by doing** - see TDD principles in action
+
+### Tips for Success
+
+- Start with the simplest possible test
+- Don't jump ahead - let each test drive the next piece of code
+- Commit after every green test - it creates a safety net
+- Refactor when you see duplication or unclear code
+- Use the AI instructions in `.github/copilot-instructions.md` to guide AI behavior
 
 ## Working with the Project
 
