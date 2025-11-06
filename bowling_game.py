@@ -1,2 +1,3 @@
 class BowlingGame:
-    pass
+    def roll(self, pins):
+        pass
