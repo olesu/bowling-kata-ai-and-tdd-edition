@@ -9,7 +9,7 @@ from bowling_game import BowlingGame
 # [X] All ones - hit 1 pin each roll (score = 20)
 # [X] One spare - knock down all pins in 2 rolls of a frame
 # [X] One strike - knock down all pins in first roll of a frame
-# [ ] Perfect game - all strikes (score = 300)
+# [X] Perfect game - all strikes (score = 300)
 # [ ] 10th frame special cases:
 #     [ ] Spare in 10th frame gets bonus roll
 #     [ ] Strike in 10th frame gets 2 bonus rolls
@@ -74,3 +74,10 @@ def test_perfect_game(player):
     player.roll_many(12, 10)
 
     assert player.score() == 300
+
+def test_spare_in_tenth_frame(player):
+    player.roll_many(18, 0)
+    player.roll_spare()
+    player.roll_one(5)
+
+    assert player.score() == 15
